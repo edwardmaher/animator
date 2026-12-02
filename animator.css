@@ -109,6 +109,15 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
 .reference-body {
   padding: 4px 12px 10px;
   border-top: 1px solid #3a3a5e;
+  /* The list is longer than a short window, so cap it at under half the window's
+     height and scroll inside it. Otherwise it would squeeze the editor away and
+     its lower entries would be cut off with no way to reach them. */
+  max-height: 45vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #3a3a5e transparent;
 }
 .reference-group { margin-top: 8px; }
 .reference-group-title {
